@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fingerprint Check</title>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #74ebd5, #acb6e5);
+            color: #212529;
+            overflow: hidden;
+            position: relative;
+        }
+
+
+        .finger-symbol {
+            position: absolute;
+            font-size: 50px;
+            color: rgba(255, 255, 255, 0.2);
+            animation: float 10s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .finger-symbol:nth-child(odd) {
+            animation-duration: 12s;
+            animation-delay: -2s;
+        }
+
+        .finger-symbol:nth-child(even) {
+            animation-duration: 8s;
+            animation-delay: -4s;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+            z-index: 2;
+            position: relative;
+        }
+
+        .container h1 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: #343a40;
+        }
+
+        button {
+            padding: 12px 24px;
+            margin: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: #28a745;
+            color: #ffffff;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            background-color: #1e7e34;
+            transform: translateY(0);
+        }
+
+
+        @media (max-width: 768px) {
+            button {
+                font-size: 14px;
+                padding: 10px 20px;
+            }
+
+            .container h1 {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            button {
+                font-size: 12px;
+                padding: 8px 16px;
+            }
+
+            .container h1 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<h2>Fingerprint Authentication Check</h2>
+<div class="container">
+    <button id="authFingerprintBtn">Authenticate with Fingerprint</button>
+</div>
+
+
+<i class="fas fa-hand-point-up finger-symbol" style="top: 10%; left: 20%;"></i>
+<i class="fas fa-hand-point-up finger-symbol" style="top: 30%; left: 60%;"></i>
+<i class="fas fa-hand-point-up finger-symbol" style="top: 60%; left: 10%;"></i>
+<i class="fas fa-hand-point-up finger-symbol" style="top: 80%; left: 70%;"></i>
+<i class="fas fa-hand-point-up finger-symbol" style="top: 50%; left: 40%;"></i>
+<i class="fas fa-hand-point-up finger-symbol" style="top: 15%; left: 80%;"></i>
+<i class="fas fa-hand-point-up finger-symbol" style="top: 45%; left: 30%;"></i>
+<i class="fas fa-hand-point-up finger-symbol" style="top: 70%; left: 50%;"></i>
+<script>
+    document.addEventListener('deviceready', function() {
+        document.getElementById('authFingerprintBtn').addEventListener('click', function() {
+            // Decode URL parameters
+            const queryString = window.location.search;
+            const urlParams = new URLSearchParams(queryString);
+            const userId = decodeURIComponent(urlParams.get('userId'));
+            const status = decodeURIComponent(urlParams.get('status'));
+
+            // Check if fingerprint authentication is available
+            Fingerprint.isAvailable(function(result) {
+                console.log("Fingerprint available: " + result);
+
+                // Proceed with fingerprint authentication
+                Fingerprint.show({
+                    description: "Please authenticate"
+                }, function() {
+                    alert("Authentication successful");
+
+                    // Redirect based on status
+                    if (status == 200) {
+                        window.location.href = 'adminlogin.html';
+                    } else if (status == 202) {
+                        window.location.href = `getlocation.html?userId=${encodeURIComponent(userId)}`;
+                    }
+                }, function(error) {
+                    alert("Authentication failed: " + error.message);
+                });
+            }, function(error) {
+                alert("Fingerprint not available: " + error.message);
+            });
+        });
+    }, false);
+</script>
+
+</body>
+</html>

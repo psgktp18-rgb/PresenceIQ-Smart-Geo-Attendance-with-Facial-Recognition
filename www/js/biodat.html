@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Bio-Data</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, rgba(100, 150, 240, 0.8), rgba(250, 200, 100, 0.8));
+            overflow: hidden;
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .container {
+            max-width: 500px;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+            animation: slideInUp 1s ease-in-out;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            position: relative;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1::before {
+            content: "\f3c5";
+            font-family: 'FontAwesome';
+            font-size: 1.5rem;
+            color: #28a745;
+            margin-right: 10px;
+        }
+
+        .bio-data {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .bio-data .item {
+            display: flex;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .bio-data .item label {
+            font-weight: bold;
+            width: 120px;
+            color: #333;
+        }
+
+        .bio-data .item span {
+            color: #555;
+            margin-left: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px 0;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: #28a745;
+            color: #ffffff;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            align-self: center;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        button i {
+            margin-right: 8px;
+        }
+
+        button::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+            transition: transform 0.5s, opacity 0.5s;
+        }
+
+        button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        button:active::after {
+            transform: translate(-50%, -50%) scale(2);
+            opacity: 0;
+        }
+
+        button:active {
+            background-color: #1e7e34;
+            transform: translateY(0);
+        }
+
+        #geo-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .geo-symbol {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: url('https://img.icons8.com/material-outlined/24/000000/marker.png') no-repeat center center;
+            background-size: contain;
+            opacity: 0.8;
+        }
+
+
+        @keyframes move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(calc(100vw - 40px), calc(100vh - 40px)); }
+        }
+
+        .geo-symbol {
+            animation: move linear infinite;
+        }
+
+
+        .geo-symbol:nth-child(1) { top: 10%; left: 10%; animation-duration: 20s; }
+        .geo-symbol:nth-child(2) { top: 20%; left: 20%; animation-duration: 25s; }
+        .geo-symbol:nth-child(3) { top: 30%; left: 30%; animation-duration: 30s; }
+        .geo-symbol:nth-child(4) { top: 40%; left: 40%; animation-duration: 22s; }
+        .geo-symbol:nth-child(5) { top: 50%; left: 50%; animation-duration: 28s; }
+        .geo-symbol:nth-child(6) { top: 60%; left: 60%; animation-duration: 25s; }
+        .geo-symbol:nth-child(7) { top: 70%; left: 70%; animation-duration: 20s; }
+        .geo-symbol:nth-child(8) { top: 80%; left: 80%; animation-duration: 30s; }
+        .geo-symbol:nth-child(9) { top: 15%; left: 25%; animation-duration: 27s; }
+        .geo-symbol:nth-child(10) { top: 25%; left: 35%; animation-duration: 24s; }
+        .geo-symbol:nth-child(11) { top: 35%; left: 45%; animation-duration: 26s; }
+        .geo-symbol:nth-child(12) { top: 45%; left: 55%; animation-duration: 21s; }
+        .geo-symbol:nth-child(13) { top: 55%; left: 65%; animation-duration: 29s; }
+        .geo-symbol:nth-child(14) { top: 65%; left: 75%; animation-duration: 23s; }
+        .geo-symbol:nth-child(15) { top: 75%; left: 85%; animation-duration: 27s; }
+        .geo-symbol:nth-child(16) { top: 85%; left: 15%; animation-duration: 22s; }
+        .geo-symbol:nth-child(17) { top: 5%; left: 40%; animation-duration: 26s; }
+        .geo-symbol:nth-child(18) { top: 15%; left: 55%; animation-duration: 30s; }
+        .geo-symbol:nth-child(19) { top: 25%; left: 70%; animation-duration: 24s; }
+        .geo-symbol:nth-child(20) { top: 35%; left: 85%; animation-duration: 28s; }
+        .geo-symbol:nth-child(21) { top: 45%; left: 10%; animation-duration: 26s; }
+        .geo-symbol:nth-child(22) { top: 55%; left: 25%; animation-duration: 22s; }
+        .geo-symbol:nth-child(23) { top: 65%; left: 40%; animation-duration: 30s; }
+        .geo-symbol:nth-child(24) { top: 75%; left: 55%; animation-duration: 27s; }
+        .geo-symbol:nth-child(25) { top: 85%; left: 70%; animation-duration: 20s; }
+        .geo-symbol:nth-child(26) { top: 10%; left: 85%; animation-duration: 22s; }
+        .geo-symbol:nth-child(27) { top: 20%; left: 15%; animation-duration: 29s; }
+        .geo-symbol:nth-child(28) { top: 30%; left: 30%; animation-duration: 25s; }
+        .geo-symbol:nth-child(29) { top: 40%; left: 45%; animation-duration: 30s; }
+    </style>
+</head>
+<body>
+<div id="geo-background">
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+    <div class="geo-symbol"></div>
+</div>
+
+<div class="container">
+    <h1>Employee Bio-Data</h1>
+    <div class="bio-data">
+        <div class="item">
+            <label for="id">ID:</label>
+            <span id="id"></span>
+        </div>
+        <div class="item">
+            <label for="name">Name:</label>
+            <span id="name"></span>
+        </div>
+        <div class="item">
+            <label for="position">Position:</label>
+            <span id="position"></span>
+        </div>
+        <div class="item">
+            <label for="location">Location:</label>
+            <span id="location"></span>
+        </div>
+    </div>
+
+    <button id="attendance-log"><i class="fas fa-calendar-check"></i> Attendance Log</button>
+</div>
+
+<script>
+    document.getElementById('attendance-log').addEventListener('click', function() {
+        alert('Attendance Log button pressed');
+    });
+
+</script>
+</body>
+</html>

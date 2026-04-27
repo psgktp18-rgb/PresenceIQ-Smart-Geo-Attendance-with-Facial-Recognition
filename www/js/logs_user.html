@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Logs</title>
+    <link rel="stylesheet" href="emp.css">
+    <link rel="stylesheet" href="addloc.css">
+    <style>
+    body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding-bottom: 30;
+    background: linear-gradient(135deg, #b9fbc0, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    margin-bottom: 100px;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    border: 1px solid #f1f1f1;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.container:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input[type="number"] {
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 100%;
+    max-width: 300px;
+    transition: border-color 0.3s ease;
+}
+
+input[type="number"]:focus {
+    border-color: #28a745;
+    outline: none;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    background-color: #28a745;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+button:active {
+    background-color: #1e7e34;
+    transform: translateY(0);
+}
+
+button:focus {
+    outline: none;
+}
+
+#logs {
+    margin-top: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 16px;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+    background-color: #e9ecef;
+    cursor: pointer;
+}
+
+.moving-symbols {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.symbol {
+    position: absolute;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 0.5);
+    animation: move 15s linear infinite;
+}
+
+.symbol.employee { font-family: 'FontAwesome'; content: "\f0c0"; }
+.symbol.time { font-family: 'FontAwesome'; content: "\f017"; }
+.symbol.logs { font-family: 'FontAwesome'; content: "\f15d"; }
+
+@keyframes move {
+    0% {
+        transform: translate(-100px, -100px);
+    }
+    50% {
+        transform: translate(100vw, 100vh);
+    }
+    100% {
+        transform: translate(-100px, -100px);
+    }
+}
+
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Employee Logs</h1>
+
+    <div id="logs">
+        <h2>Logs:</h2>
+        <table id="logsTable">
+            <thead>
+            <tr>
+                <th>Sno</th>
+                <th>ID</th>
+                <th>Distance</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Logs will be inserted here -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Retrieve IP address from session storage
+    const ip_ad = sessionStorage.getItem('ip_ad');
+
+    // Retrieve URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const employeeId = decodeURIComponent(urlParams.get('userId'));
+
+    // Fetch logs and display them
+    async function fetchLogs() {
+        try {
+            const response = await fetch(`https://${ip_ad}/LogInOut/allemp/${employeeId}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                const logs = await response.json();
+                displayLogs(logs);
+            } else {
+                console.error('Error fetching logs:', response.statusText);
+                alert('Failed to fetch logs');
+            }
+        } catch (error) {
+            console.error('Network error:', error);
+            alert('Network error: ' + error.message);
+        }
+    }
+
+    // Function to display logs in the table
+    function displayLogs(logs) {
+        const tableBody = document.querySelector('#logsTable tbody');
+        tableBody.innerHTML = ''; // Clear existing content
+
+        logs.forEach(log => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${log.sno}</td>
+                <td>${log.id}</td>
+                <td>${log.dist}</td>
+                <td>${new Date(log.time).toLocaleString()}</td>
+                <td>${log.status ? 'In' : 'Out'}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    // Call the fetchLogs function when the page loads
+    document.addEventListener('DOMContentLoaded', fetchLogs);
+</script>
+</body>
+</html>

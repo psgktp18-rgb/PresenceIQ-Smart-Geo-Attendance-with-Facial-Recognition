@@ -1,0 +1,10 @@
+flask
+flask-sqlalchemy
+flask-cors
+opencv-python
+numpy
+deepface
+Pillow
+tf-keras
+web3
+werkzeug

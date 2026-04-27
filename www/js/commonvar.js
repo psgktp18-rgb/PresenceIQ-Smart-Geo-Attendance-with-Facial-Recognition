@@ -1,0 +1,1 @@
+export const ip_ad = "10.18.202.40";
