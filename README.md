@@ -132,15 +132,5 @@ GeoAttendance/
 - Implement real-time notifications for attendance updates.
 - Enhance the frontend with a modern UI framework.
 
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
-
-## Acknowledgments
-
-- [Flask](https://flask.palletsprojects.com/)
-- [DeepFace](https://github.com/serengil/deepface)
-- [SQLAlchemy](https://www.sqlalchemy.org/)
-
 # PresenceIQ-Smart-Geo-Attendance-with-Facial-Recognition
 THIS IS MY NEW PROJECT
